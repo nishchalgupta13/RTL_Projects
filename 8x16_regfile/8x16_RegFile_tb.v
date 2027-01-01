@@ -1,11 +1,8 @@
 module RegFile_tb ();
-
-//parameters
 parameter WIDTH = 16 ; 
 parameter DEPTH = 8 ; 
 parameter ADDR = 3 ;
 
-//Testbench Signals
 reg                 clk_TB;
 reg                 rst_TB;
 reg                 RdEn_TB;
@@ -13,10 +10,7 @@ reg                 WrEn_TB;
 reg    [ADDR-1:0]   Address_TB;
 reg    [WIDTH-1:0]  WrData_TB;
 wire   [WIDTH-1:0]  RdData_TB;
-
-
-
-//Initial 
+ 
 initial
  begin
 
@@ -84,17 +78,14 @@ Address_TB = 3'b111;
  else
    $display("READ Operation 3 IS Passed");
 
-
 #100
 
 $stop ;
 
 end
 
-
 // Clock Generator
 always #5 clk_TB = ~clk_TB ;
-
 
 // Design Instaniation
 RegFile DUT (
@@ -104,7 +95,5 @@ RegFile DUT (
 .WrEn(WrEn_TB),
 .Address(Address_TB),
 .WrData(WrData_TB),
-.RdData(RdData_TB)
-);
-
+.RdData(RdData_TB));
 endmodule
