@@ -1,16 +1,14 @@
 module LOGIC_UNIT 
 #( parameter IN_DATA_WIDTH = 16 ,
              OUT_DATA_WIDTH = 16)
-(
-input  wire [IN_DATA_WIDTH-1:0]  A   ,
+(input  wire [IN_DATA_WIDTH-1:0]  A   ,
 input  wire [IN_DATA_WIDTH-1:0]  B   ,
 input  wire [1:0]                ALU_FUNC ,
 input  wire                      CLK ,
 input  wire                      RST ,
 input  wire                      Logic_enable ,
 output reg [OUT_DATA_WIDTH-1:0]  Logic_OUT,
-output reg                       Logic_Flag
-);
+output reg                       Logic_Flag);
 
 //internal signals
 reg [OUT_DATA_WIDTH-1:0]  Logic_OUT_comb  ;
