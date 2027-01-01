@@ -1,10 +1,6 @@
 `timescale 1us/1us
-
 module ALU_TOP_TB();
-
-/*************************************************************************/
 /****************************** TB Parameters ****************************/
-/*************************************************************************/
 
 parameter    OP_DATA_WIDTH_TB   = 16 ;
 parameter    Arith_OUT_WIDTH_TB = OP_DATA_WIDTH_TB + OP_DATA_WIDTH_TB ;          
@@ -17,11 +13,8 @@ parameter    CMP_OUT_WIDTH_TB   = 3 ;
 parameter  CLK_PERIOD  = 10 ,
            HIGH_PERIOD = 0.6 * CLK_PERIOD ,
            LOW_PERIOD  = 0.4 * CLK_PERIOD ;
-		   
-		   
-/*************************************************************************/
+
 /******************************** TB Signals *****************************/
-/*************************************************************************/
 
    reg    signed   [OP_DATA_WIDTH_TB-1:0]    A_TB         ;
    reg    signed   [OP_DATA_WIDTH_TB-1:0]    B_TB         ;
@@ -37,15 +30,11 @@ parameter  CLK_PERIOD  = 10 ,
    wire            [CMP_OUT_WIDTH_TB-1:0]    CMP_OUT_TB   ;
    wire                                      CMP_Flag_TB  ;
    
-   
-  
 //concatenate flags
 wire [3:0] Flags ;
 
 assign Flags = {Arith_Flag_TB , Logic_Flag_TB , CMP_Flag_TB , Shift_Flag_TB};
- 
-    
-  
+
 initial
   begin
     $dumpfile("ALU.vcd");
@@ -517,5 +506,4 @@ ALU_TOP # (.OP_DATA_WIDTH(OP_DATA_WIDTH_TB)) DUT (
 .CMP_OUT(CMP_OUT_TB),
 .CMP_Flag(CMP_Flag_TB)
 );
-
 endmodule
