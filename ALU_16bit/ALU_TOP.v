@@ -1,19 +1,9 @@
-
-// ************************************************************* //
-// Module : ALU_TOP 
-// Author : Mina Elsanady
-// ************************************************************* //
-
 module ALU_TOP 
-
 #( parameter OP_DATA_WIDTH = 16 ,
              Arith_OUT_WIDTH = OP_DATA_WIDTH + OP_DATA_WIDTH ,           // full width is constrained by multiplication 
              Logic_OUT_WIDTH = OP_DATA_WIDTH ,
              Shift_OUT_WIDTH = OP_DATA_WIDTH + 1 ,
-             CMP_OUT_WIDTH = 2 
-			 
-)
-
+             CMP_OUT_WIDTH = 2 )
 (
 input  wire [OP_DATA_WIDTH-1:0]    A   ,
 input  wire [OP_DATA_WIDTH-1:0]    B   ,
@@ -27,8 +17,7 @@ output wire                        Logic_Flag,
 output wire [Shift_OUT_WIDTH-1:0]  Shift_OUT,
 output wire                        Shift_Flag,
 output wire [CMP_OUT_WIDTH-1:0]    CMP_OUT,
-output wire                        CMP_Flag
-);
+output wire                        CMP_Flag);
 
 // internal connection
 wire                  CMP_enable ;
@@ -85,6 +74,4 @@ CMP_UNIT # ( .IN_DATA_WIDTH(OP_DATA_WIDTH), .OUT_DATA_WIDTH(CMP_OUT_WIDTH)) U0_C
 .CMP_OUT(CMP_OUT),
 .CMP_Flag(CMP_Flag)
 );
-
-
 endmodule
