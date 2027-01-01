@@ -1,40 +1,25 @@
-
 module RegFile #(parameter WIDTH = 16, DEPTH = 8, ADDR = 3 )
-
-(
-input wire             clk,
+(input wire             clk,
 input wire             rst,
 input wire             WrEn,
 input wire             RdEn,
 input wire [ADDR-1:0]  Address,
 input wire [WIDTH-1:0] WrData,
-output reg [WIDTH-1:0] RdData
-);
+output reg [WIDTH-1:0] RdData);
 
 integer I ; 
   
-// register file of 8 registers each of 16 bits width
 reg [WIDTH-1:0] regArr [DEPTH-1:0] ;    
 
 always @(posedge clk or negedge rst)
  begin
-   if(!rst)  // Asynchronous active low reset 
-   RdData <= 0;
-    begin
+   if(!rst)  
+     begin
+      RdData <= 0;
       for (I=0 ; I < DEPTH ; I = I +1)
         begin
           regArr[I] <= 0 ;
         end
-      /*
-      regArr[0] <= 0 ;
-      regArr[1] <= 0 ;
-      regArr[2] <= 0 ;
-      regArr[3] <= 0 ;
-      regArr[4] <= 0 ;
-      regArr[5] <= 0 ;
-      regArr[6] <= 0 ;
-      regArr[7] <= 0 ;
-      */
      end
    else if (WrEn && !RdEn) // Register Write Operation
      begin
@@ -45,5 +30,4 @@ always @(posedge clk or negedge rst)
        RdData <= regArr[Address] ;
      end        
   end
-
 endmodule
