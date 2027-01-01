@@ -1,15 +1,6 @@
-
-// ************************************************************* //
-// Module : CMP_UNIT Module is responsible for carrying out the comparison functions. 
-// Author : Mina Elsanady
-// ************************************************************* //
-
 module CMP_UNIT 
-
 #( parameter IN_DATA_WIDTH  = 16,
-             OUT_DATA_WIDTH = 2
-)
-
+             OUT_DATA_WIDTH = 2)
 (
 input  wire [IN_DATA_WIDTH-1:0]   A   ,
 input  wire [IN_DATA_WIDTH-1:0]   B   ,
@@ -39,8 +30,7 @@ always @ (posedge CLK or negedge RST)
       CMP_Flag <= CMP_Flag_comb ;
 	 end
  end	
- 
- 
+
 //combinational always	
 always @ (*)
  begin 
@@ -80,5 +70,4 @@ always @ (*)
       CMP_Flag_comb = 1'b0 ;
      end
  end
- 
  endmodule
