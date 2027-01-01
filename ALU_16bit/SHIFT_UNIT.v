@@ -1,8 +1,7 @@
 module SHIFT_UNIT 
 #( parameter IN_DATA_WIDTH = 16 ,
              OUT_DATA_WIDTH = 17)
-(
-input  wire [IN_DATA_WIDTH-1:0]  A   ,
+(input  wire [IN_DATA_WIDTH-1:0]  A   ,
 input  wire [IN_DATA_WIDTH-1:0]  B   ,
 input  wire [1:0]                ALU_FUNC ,
 input  wire                      CLK ,
