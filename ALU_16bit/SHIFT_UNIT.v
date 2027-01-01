@@ -1,14 +1,6 @@
-
-// ************************************************************* //
-// Module : SHIFT_UNIT Module is responsible for carrying out the Shift functions. 
-// Author : Mina Elsanady
-// ************************************************************* //
-
 module SHIFT_UNIT 
-
 #( parameter IN_DATA_WIDTH = 16 ,
-             OUT_DATA_WIDTH = 17
-)
+             OUT_DATA_WIDTH = 17)
 (
 input  wire [IN_DATA_WIDTH-1:0]  A   ,
 input  wire [IN_DATA_WIDTH-1:0]  B   ,
@@ -17,8 +9,7 @@ input  wire                      CLK ,
 input  wire                      RST ,
 input  wire                      Shift_enable ,
 output reg  [OUT_DATA_WIDTH-1:0] Shift_OUT,
-output reg                       Shift_Flag
-);
+output reg                       Shift_Flag);
 
 //internal signals
 reg [OUT_DATA_WIDTH-1:0]  Shift_OUT_comb  ;
@@ -69,5 +60,4 @@ always @ (*)
       Shift_Flag_comb = 1'b0 ;
      end
  end
- 
  endmodule
