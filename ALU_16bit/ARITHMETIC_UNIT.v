@@ -1,25 +1,14 @@
-
-// ************************************************************* //
-// Module : ARITHMETIC_UNIT Module is responsible for carrying out the arithmetic functions. 
-// Author : Mina Elsanady
-// ************************************************************* //
-
 module ARITHMETIC_UNIT 
-
 #( parameter IN_DATA_WIDTH = 16,
-             OUT_DATA_WIDTH = 32
-)
-
-(
-input  wire  signed [IN_DATA_WIDTH-1:0]   A   ,
+             OUT_DATA_WIDTH = 32)
+(input  wire  signed [IN_DATA_WIDTH-1:0]   A   ,
 input  wire  signed [IN_DATA_WIDTH-1:0]   B   ,
 input  wire         [1:0]      		      ALU_FUNC ,
 input  wire                       		  CLK ,
 input  wire                      		  RST ,
 input  wire                       		  Arith_enable ,
 output reg          [OUT_DATA_WIDTH-1:0]  Arith_OUT,
-output reg                        		  Arith_Flag
-);
+output reg                        		  Arith_Flag);
 
 //internal signals
 reg  [OUT_DATA_WIDTH-1:0]  Arith_OUT_comb  ;
@@ -70,7 +59,6 @@ always @ (*)
       Arith_Flag_comb = 1'b0 ;
      end
  end
- 
  endmodule
 
  
