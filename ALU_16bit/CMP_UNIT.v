@@ -1,16 +1,14 @@
 module CMP_UNIT 
 #( parameter IN_DATA_WIDTH  = 16,
              OUT_DATA_WIDTH = 2)
-(
-input  wire [IN_DATA_WIDTH-1:0]   A   ,
+(input  wire [IN_DATA_WIDTH-1:0]   A   ,
 input  wire [IN_DATA_WIDTH-1:0]   B   ,
 input  wire [1:0]                 ALU_FUNC ,
 input  wire                       CLK ,
 input  wire                       RST ,
 input  wire                       CMP_enable ,
 output reg  [OUT_DATA_WIDTH-1:0]  CMP_OUT ,
-output reg                        CMP_Flag
-);
+output reg                        CMP_Flag);
 
 //internal signals
 reg [OUT_DATA_WIDTH-1:0]  CMP_OUT_comb  ;
