@@ -1,5 +1,4 @@
 `timescale 1ns / 1ps
-
 module tb_led_chaser;
     reg        clk = 1'b0;
     reg        rst = 1'b1;
@@ -7,8 +6,7 @@ module tb_led_chaser;
     wire [7:0] led;
 
     led_chaser #(.CLK_FREQ(8), .STEP_FREQ(1)) uut (
-        .clk(clk), .rst(rst), .sw(sw), .led(led)
-    );
+        .clk(clk), .rst(rst), .sw(sw), .led(led));
 
     always #5 clk = ~clk;          // 10 ns period = 100 MHz
 
