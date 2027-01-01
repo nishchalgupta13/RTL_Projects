@@ -1,6 +1,5 @@
 module Door_Controller_tb ;
 /////////////////// DUT Signals ///////////////////
-
 reg        CLK_tb       ;
 reg        RST_tb       ;
 reg        Activate_tb  ;
@@ -9,7 +8,6 @@ reg        Dn_Max_tb    ;
 wire       Up_M_tb      ;
 wire       Dn_M_tb      ;
 
-////////////////// initial block /////////////////////// 
 initial 
  begin
    
