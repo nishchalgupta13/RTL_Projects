@@ -1,14 +1,6 @@
-
-// ************************************************************* //
-// Module : LOGIC_UNIT Module is responsible for carrying out the logic functions. 
-// Author : Mina Elsanady
-// ************************************************************* //
-
 module LOGIC_UNIT 
-
 #( parameter IN_DATA_WIDTH = 16 ,
-             OUT_DATA_WIDTH = 16
-)
+             OUT_DATA_WIDTH = 16)
 (
 input  wire [IN_DATA_WIDTH-1:0]  A   ,
 input  wire [IN_DATA_WIDTH-1:0]  B   ,
@@ -38,7 +30,6 @@ always @ (posedge CLK or negedge RST)
       Logic_Flag <= Logic_Flag_comb ;
 	 end
  end	 
-	
 
 //combinational always	
 always @ (*)
@@ -70,5 +61,4 @@ always @ (*)
       Logic_Flag_comb = 1'b0 ;
      end
  end
- 
  endmodule
